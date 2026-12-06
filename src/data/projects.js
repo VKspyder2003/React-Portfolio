@@ -72,7 +72,7 @@ export const otherProjects = [
         image: project2,
         accent: "orange",
         links: [
-            { label: "Source Code", href: "https://github.com/VKspyder2003/", type: "github" }
+            { label: "Source Code", href: "https://github.com/VKspyder2003/Vulnerability-Scanner", type: "github" }
         ]
     }
 ];

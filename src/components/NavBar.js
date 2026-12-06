@@ -42,7 +42,7 @@ const NavBar = () => {
 
     return (
         <>
-            <Navbar expand="lg" className={`${scrolled ? 'scrolled' : ''}`}>
+            <Navbar expand="lg" collapseOnSelect className={`${scrolled ? 'scrolled' : ''}`}>
                 <Container>
                     <Navbar.Brand href="#home">
                         <span className='navbar-name-title'>Vishwas Kapoor</span>
@@ -50,13 +50,13 @@ const NavBar = () => {
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="me-auto">
-                            <Nav.Link href="#home" className={activeLink === 'home' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('home')}>Home</Nav.Link>
-                            <Nav.Link href="#about" className={activeLink === 'about' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('about')}>About</Nav.Link>
-                            <Nav.Link href="#skills" className={activeLink === 'skills' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('skills')}>Skills</Nav.Link>
-                            <Nav.Link href="#projects" className={activeLink === 'projects' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('projects')}>Projects</Nav.Link>
-                            <Nav.Link href="#opensource" className={activeLink === 'opensource' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('opensource')}>Open Source</Nav.Link>
-                            <Nav.Link href="#experience" className={activeLink === 'experience' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('experience')}>Experience</Nav.Link>
-                            <Nav.Link href="#connect" className={activeLink === 'contact' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('contact')}>Contact</Nav.Link>
+                            <Nav.Link href="#home" eventKey="home" className={activeLink === 'home' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('home')}>Home</Nav.Link>
+                            <Nav.Link href="#about" eventKey="about" className={activeLink === 'about' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('about')}>About</Nav.Link>
+                            <Nav.Link href="#skills" eventKey="skills" className={activeLink === 'skills' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('skills')}>Skills</Nav.Link>
+                            <Nav.Link href="#projects" eventKey="projects" className={activeLink === 'projects' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('projects')}>Projects</Nav.Link>
+                            <Nav.Link href="#opensource" eventKey="opensource" className={activeLink === 'opensource' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('opensource')}>Open Source</Nav.Link>
+                            <Nav.Link href="#experience" eventKey="experience" className={activeLink === 'experience' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('experience')}>Experience</Nav.Link>
+                            <Nav.Link href="#connect" eventKey="contact" className={activeLink === 'contact' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('contact')}>Contact</Nav.Link>
                         </Nav>
                         <span className='navbar-text'>
                             <div className='social-icon'>
@@ -71,9 +71,9 @@ const NavBar = () => {
                 </Container>
             </Navbar>
             {showScrollTop && (
-                <div className="scroll-to-top" onClick={scrollToTop}>
-                    <ArrowUpCircle />
-                </div>
+                <button type="button" className="scroll-to-top" onClick={scrollToTop} aria-label="Scroll to top">
+                    <ArrowUpCircle aria-hidden="true" />
+                </button>
             )}
         </>
     )

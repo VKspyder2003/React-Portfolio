@@ -46,7 +46,7 @@ const Skills = () => {
                                             </h4>
                                             <div className="skills-pills-container d-flex flex-wrap gap-2 mt-3">
                                                 {cat.skills.map((skill, sIdx) => {
-                                                    const pillClass = `skill-pill-v2 skill-pill-${skill.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+                                                    const pillClass = `skill-pill-v2 skill-pill-accent-${cat.accent} skill-pill-${skill.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
                                                     return (
                                                         <span className={pillClass} key={sIdx}>
                                                             {skill}

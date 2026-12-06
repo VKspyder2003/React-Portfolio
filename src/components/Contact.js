@@ -71,6 +71,12 @@ const Contact = () => {
             const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
             const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
+            if (!serviceId || !templateId || !publicKey) {
+                console.error('EmailJS configuration is missing.');
+                setSubmitStatus('error');
+                return;
+            }
+
             // Split name into first and last for backward compatibility with EmailJS templates
             const nameParts = formData.name.trim().split(/\s+/);
             const firstName = nameParts[0] || '';
@@ -129,17 +135,19 @@ const Contact = () => {
                             </div>
 
                             {/* Status Messages */}
-                            {submitStatus === 'success' && (
-                                <div className="alert alert-success" role="alert">
-                                    <strong>Thank you!</strong> Your message has been sent successfully. I'll get back to you soon!
-                                </div>
-                            )}
+                            <div aria-live="polite">
+                                {submitStatus === 'success' && (
+                                    <div className="alert alert-success" role="alert">
+                                        <strong>Thank you!</strong> Your message has been sent successfully. I'll get back to you soon!
+                                    </div>
+                                )}
 
-                            {submitStatus === 'error' && (
-                                <div className="alert alert-danger" role="alert">
-                                    <strong>Sorry!</strong> There was an error sending your message. Please try again or contact me directly.
-                                </div>
-                            )}
+                                {submitStatus === 'error' && (
+                                    <div className="alert alert-danger" role="alert">
+                                        <strong>Sorry!</strong> There was an error sending your message. Please try again or contact me directly.
+                                    </div>
+                                )}
+                            </div>
 
                             <form onSubmit={handleSubmit} noValidate className="contact-form-fields">
                                 <Row>
@@ -152,10 +160,12 @@ const Contact = () => {
                                                 type="text"
                                                 placeholder="Your Name"
                                                 aria-label="Your Name"
+                                                aria-invalid={Boolean(errors.name)}
+                                                aria-describedby={errors.name ? 'contact-name-error' : undefined}
                                                 className={errors.name ? 'error' : ''}
                                                 required
                                             />
-                                            {errors.name && <span className="error-message">⚠️ {errors.name}</span>}
+                                            {errors.name && <span id="contact-name-error" className="error-message">⚠️ {errors.name}</span>}
                                         </div>
                                     </Col>
                                     <Col xs={12} className="mb-3">
@@ -167,10 +177,12 @@ const Contact = () => {
                                                 type="email"
                                                 placeholder="Email Address"
                                                 aria-label="Email Address"
+                                                aria-invalid={Boolean(errors.email)}
+                                                aria-describedby={errors.email ? 'contact-email-error' : undefined}
                                                 className={errors.email ? 'error' : ''}
                                                 required
                                             />
-                                            {errors.email && <span className="error-message">⚠️ {errors.email}</span>}
+                                            {errors.email && <span id="contact-email-error" className="error-message">⚠️ {errors.email}</span>}
                                         </div>
                                     </Col>
                                     <Col xs={12} className="mb-4">
@@ -182,10 +194,12 @@ const Contact = () => {
                                                 rows="5"
                                                 placeholder="Your Message"
                                                 aria-label="Message"
+                                                aria-invalid={Boolean(errors.message)}
+                                                aria-describedby={errors.message ? 'contact-message-error' : undefined}
                                                 className={errors.message ? 'error' : ''}
                                                 required
                                             />
-                                            {errors.message && <span className="error-message">⚠️ {errors.message}</span>}
+                                            {errors.message && <span id="contact-message-error" className="error-message">⚠️ {errors.message}</span>}
                                         </div>
                                     </Col>
                                     <Col xs={12}>

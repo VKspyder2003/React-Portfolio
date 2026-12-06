@@ -378,6 +378,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     width: 46px;
     height: 46px;
     border-radius: 50%;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -444,7 +445,9 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     margin-bottom: 12px;
 }
 
-.banner button {
+.banner button,
+.banner .primary-button,
+.banner .secondary-button {
     color: #fff;
     font-weight: 700;
     font-size: 18px;
@@ -456,21 +459,28 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     border-radius: 999px;
     padding: 14px 28px;
     min-width: 180px;
+    text-decoration: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.banner button:hover {
+.banner button:hover,
+.banner .primary-button:hover,
+.banner .secondary-button:hover {
     transform: translateY(-2px);
 }
 
-.banner button svg {
+.banner button svg,
+.banner .primary-button svg,
+.banner .secondary-button svg {
     font-size: 22px;
     margin-left: 10px;
     transition: margin-left 0.3s ease-in-out;
     line-height: 1;
 }
 
-.banner button:hover svg {
+.banner button:hover svg,
+.banner .primary-button:hover svg,
+.banner .secondary-button:hover svg {
     margin-left: 18px;
 }
 
@@ -2226,6 +2236,7 @@ p.danger {
 .skills-row-title-magenta { color: var(--accent-magenta) !important; }
 
 /* Purple accented skill pills */
+.skill-pill-accent-purple,
 .skill-pill-ccpp, .skill-pill-cpp, .skill-pill-python, .skill-pill-sql, 
 .skill-pill-apachespark, .skill-pill-pyspark, .skill-pill-databricks, 
 .skill-pill-gitgithub, .skill-pill-git, .skill-pill-github, 
@@ -2236,12 +2247,19 @@ p.danger {
 }
 
 /* Magenta accented skill pills */
+.skill-pill-accent-magenta,
 .skill-pill-javascript, .skill-pill-htmlcss, .skill-pill-reactjs, .skill-pill-react, 
 .skill-pill-nodejs, .skill-pill-expressjs, .skill-pill-flask, 
 .skill-pill-websocketssocketio, .skill-pill-postman {
     border-color: rgba(220, 70, 180, 0.35) !important;
     background: rgba(220, 70, 180, 0.05) !important;
     color: #f7aee5 !important;
+}
+
+.skill-pill-accent-magenta:hover {
+    background: rgba(220, 70, 180, 0.15) !important;
+    border-color: var(--accent-magenta) !important;
+    color: #ffffff !important;
 }
 
 /* Developer Profile Dashboard Grid */
@@ -2513,6 +2531,10 @@ p.danger {
 .contribution-accent-teal .repo-name { color: var(--accent-green) !important; }
 .contribution-accent-teal:hover { border-color: rgba(46, 196, 182, 0.3) !important; }
 
+.contribution-accent-orange::after { background: var(--accent-orange); }
+.contribution-accent-orange .repo-name { color: var(--accent-cyan) !important; }
+.contribution-accent-orange:hover { border-color: rgba(255, 159, 28, 0.3) !important; }
+
 /* Experience/Education Timeline Connectors */
 .timeline-container {
     position: relative;
@@ -2694,6 +2716,7 @@ p.danger {
     width: 42px;
     height: 42px;
     border-radius: 50%;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -71,8 +71,8 @@ const Banner = () => {
                             <strong>Tech Stack:</strong> Python · C++ · SQL · React · Spark · Databricks
                         </p>
                         <div className="banner-actions-container d-flex flex-wrap gap-3 mt-4 justify-content-center">
-                            <a href='#projects'><Button className='primary-button'>View My Work <ArrowRightCircle size={20} /> </Button></a>
-                            <a href="https://github.com/VKspyder2003/" target="_blank" rel='noreferrer'><Button className='secondary-button github-btn'>GitHub <Github size={20} /> </Button></a>
+                            <Button href='#projects' className='primary-button'>View My Work <ArrowRightCircle size={20} /></Button>
+                            <Button href="https://github.com/VKspyder2003/" target="_blank" rel='noreferrer' className='secondary-button github-btn'>GitHub <Github size={20} /></Button>
                         </div>
                     </Col>
                 </Row>
