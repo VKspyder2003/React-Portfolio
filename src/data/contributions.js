@@ -20,14 +20,14 @@ export const contributionsData = [
         status: "Merged"
     },
     {
-        repository: "oracle/opengrok",
-        title: "Bound pathological addFile() cost by truncating REFS tokenization",
-        description: "Limited pathological symbol indexing costs by introducing an emitted-token limit in JFlexTokenizer for the REFS field and added JUnit regression test suites.",
-        technologies: ["Java", "JFlex", "Tokenization", "JUnit"],
-        url: "https://github.com/oracle/opengrok/pull/4994",
+        repository: "zeek/zeek",
+        title: "Add telemetry metric for invalid checksums",
+        description: "Instrumented C++ packet analyzers (IPv4, TCP, UDP, ICMP, Mobility) with bad checksum counters, exposed via get_checksum_stats() BIF, Prometheus telemetry, and BTest suites.",
+        technologies: ["C++", "Zeek", "Prometheus", "BTest"],
+        url: "https://github.com/zeek/zeek/pull/6090",
         accent: "cyan",
-        pr: "PR #4994",
-        status: "Open"
+        pr: "PR #6090",
+        status: "Merged"
     },
     {
         repository: "Johin2/self-heal",
